@@ -1,4 +1,4 @@
-# F1-Strategy-Simulator
+# F1 Strategy
 
 Simulador de estrategias de carrera
 
