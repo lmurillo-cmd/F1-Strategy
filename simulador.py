@@ -1,5 +1,3 @@
-import math
-
 def simular (pista, piloto, clima_inicial, posicion_salida):
     vueltas_totales = int(pista["Vueltas"])
     factor_deg = float(pista["Degradacion_Base"]) * (float(pista["Longitud_km"]) / 5.0)
