@@ -1,6 +1,5 @@
 import datos
 from simulador import *
-from graficas import *
 import graficas
 import pandas as pd
 
@@ -19,7 +18,7 @@ def main():
         equipo = input("Escuderia: ")
 
         for idx, row in pistas.iterrows():
-            print(f"[{idx}] {row['Circuito']} [Lluvia: {row['Prob_Lluvia']*100}%]") #Lista de los 22 circutos para elegir
+            print(f"[{idx}] {row['Circuito']} [Lluvia: {row['Prob_Lluvia']*100:.0f}%]") #Lista de los 22 circutos para elegir
 
 
         while True:
@@ -68,8 +67,14 @@ def main():
         print(f"Gráfica guardada en: {ruta_img}")
 
         #Bucle para saber si se continua con la simulacion
-        continuar = input("\n¿Quieres simular otra carrera? (s/n): ").strip().lower()
-        if continuar != 's':
+        while True:
+            continuar = input("\n¿Quieres simular otra carrera? (s/n): ").strip().lower()
+            if continuar in ['s', 'n']:
+                break
+            else:
+                print("Entrada inválida. Ingresa 's' para si o 'n' para no.")
+
+        if continuar == 'n':
             print("¡Gracias por usar F1 Strategy!\nHasta la proxima carrera.")
             break
 
